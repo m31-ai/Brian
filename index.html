@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brian, tienes un mensaje</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #fff; }
+    .container { padding: 2rem 1rem; text-align: center; }
+    .heart { font-size: 60px; animation: pulse 1s infinite; display: block; margin: 0 auto 1rem; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+    .title { font-size: 22px; font-weight: 500; color: #111; margin-bottom: 0.5rem; }
+    .subtitle { font-size: 15px; color: #666; margin-bottom: 2rem; }
+    .chat-box { background: #f5f5f5; border-radius: 16px; max-width: 380px; margin: 0 auto 1.5rem; padding: 1rem; text-align: left; }
+    .msg { display: flex; gap: 8px; margin-bottom: 12px; align-items: flex-end; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+    .av-n { background: #F4C0D1; color: #72243E; }
+    .av-b { background: #B5D4F4; color: #0C447C; }
+    .bubble { padding: 8px 12px; border-radius: 18px; font-size: 14px; max-width: 220px; line-height: 1.5; }
+    .bubble-n { background: #F4C0D1; color: #4B1528; border-bottom-left-radius: 4px; }
+    .bubble-b { background: #B5D4F4; color: #042C53; border-bottom-right-radius: 4px; }
+    .typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #D4537E; animation: bounce 1.2s infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    .btn { padding: 12px 28px; border-radius: 999px; background: #D4537E; color: white; font-size: 15px; font-weight: 500; cursor: pointer; border: none; margin-bottom: 1rem; }
+    .stage { display: none; }
+    .stage.active { display: block; }
+    .big-text { font-size: 50px; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="stage active" id="s1">
+    <span class="heart">&#x1F48C;</span>
+    <p class="title">Brian, te lleg&#xF3; un mensaje secreto</p>
+    <p class="subtitle">Alguien quiere decirte algo importante...</p>
+    <button class="btn" onclick="go('s2')">Ver mensaje</button>
+  </div>
+
+  <div class="stage" id="s2">
+    <p class="title" style="margin-bottom:1rem;">Natalia te escribi&#xF3;...</p>
+    <div class="chat-box">
+      <div class="msg">
+        <div class="avatar av-n">N</div>
+        <div class="bubble bubble-n">Oye Brian... tengo que decirte algo</div>
+      </div>
+      <div class="msg">
+        <div class="avatar av-b">B</div>
+        <div class="bubble bubble-b">???</div>
+      </div>
+      <div class="msg">
+        <div class="avatar av-n">N</div>
+        <div class="bubble bubble-n">Llevo mucho tiempo pens&#xE1;ndolo...</div>
+      </div>
+      <div class="msg">
+        <div class="avatar av-n">N</div>
+        <div class="bubble bubble-n typing">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" onclick="go('s3')">Ver lo que dice...</button>
+  </div>
+
+  <div class="stage" id="s3">
+    <div class="chat-box" style="max-width:380px;margin:0 auto 1.5rem;">
+      <div class="msg">
+        <div class="avatar av-n">N</div>
+        <div class="bubble bubble-n">me la pelas</div>
+      </div>
+      <div class="msg">
+        <div class="avatar av-n">N</div>
+        <div class="bubble bubble-n">puto</div>
+      </div>
+    </div>
+    <div class="big-text">&#x1F480;&#x1F602;&#x1F480;</div>
+  </div>
+
+</div>
+<script>
+function go(id) {
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
